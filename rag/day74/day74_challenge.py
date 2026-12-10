@@ -3,11 +3,12 @@
 import re
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class Document:
     doc_id: str  # 문서 ID
-    title: str   # 문서 제목
-    text: str    # 문서 내용
+    title: str  # 문서 제목
+    text: str  # 문서 내용
 
 
 # 지식베이스
@@ -17,8 +18,7 @@ documents = [
     ("T3", "셔틀버스 간격", "셔틀버스 운행 간격은 20분입니다."),
 ]
 
-DOCS = [Document(doc_id, title, text)
-        for doc_id, title, text in documents]
+DOCS = [Document(doc_id, title, text) for doc_id, title, text in documents]
 
 
 # 평가용 질문 및 기대 문서 ID
@@ -31,7 +31,7 @@ tests = [
 
 
 def tokenize(text: str) -> list:
-    return re.findall(r'[가-힣A-Za-z0-9]+', text.lower())
+    return re.findall(r"[가-힣A-Za-z0-9]+", text.lower())
 
 
 def retrieve(question, docs):
@@ -79,47 +79,20 @@ def evaluate(tests, docs):
         print(f" 예상 문서 ID: {expected_doc_id}")
         print(f" 검색된 문서 ID: {top_doc_id}")
         print(f" 결과: {result}")
-        print('------------------------------')
+        print("------------------------------")
     total = len(tests)
     accuracy = correct / total * 100
-    print('==============================')
+    print("==============================")
     print(f" 총 질문 수: {total}")
     print(f" 정답 수: {correct}")
     print(f" 오답 수: {incorrect}")
     print(f" 정확도: {accuracy:.2f}%")
-    print('==============================')
+    print("==============================")
+
 
 def main():
     evaluate(tests, DOCS)
 
+
 if __name__ == "__main__":
-    main()    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    main()

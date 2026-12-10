@@ -4,12 +4,11 @@ import re
 from dataclasses import dataclass
 
 
-
 @dataclass(frozen=True)
 class Document:
     doc_id: str  # 문서 ID
-    title: str   # 문서 제목
-    text: str    # 문서 내용
+    title: str  # 문서 제목
+    text: str  # 문서 내용
 
 
 records = [
@@ -21,8 +20,10 @@ records = [
 
 DOCS = [Document(docs_id, title, text) for docs_id, title, text in records]
 
+
 def tokenize(text: str) -> list:
-    return re.findall(r'[가-힣A-Za-z0-9]+', text.lower())
+    return re.findall(r"[가-힣A-Za-z0-9]+", text.lower())
+
 
 def retrieve(question, docs):
     q_words = set(tokenize(question))
@@ -42,13 +43,15 @@ def retrieve(question, docs):
 
     return ranked
 
+
 def answer_with_rag(question, docs):
     ranked = retrieve(question, docs)
 
     if not ranked:
         return [], []
 
-    return ranked, [doc.doc_id for score,doc in ranked]
+    return ranked, [doc.doc_id for score, doc in ranked]
+
 
 def main():
     question = input("질문을 입력하세요: ")
@@ -62,57 +65,10 @@ def main():
     print(f"관련 문서 ID: {doc_ids}")
     print("검색 결과:")
     for score, doc in ranked:
-        print(f"점수: {score},\n문서 ID: {doc.doc_id},\n제목: {doc.title},\n내용: {doc.text}")
-    
+        print(
+            f"점수: {score},\n문서 ID: {doc.doc_id},\n제목: {doc.title},\n내용: {doc.text}"
+        )
+
+
 if __name__ == "__main__":
     main()
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
