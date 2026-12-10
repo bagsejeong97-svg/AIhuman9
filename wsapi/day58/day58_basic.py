@@ -1,5 +1,5 @@
 
-# day58_basic.py
+# day59_application.py
 # [Basic] 지역 관광안내의 실제 지원 언어와 TTS 모델 조회
 
 import os

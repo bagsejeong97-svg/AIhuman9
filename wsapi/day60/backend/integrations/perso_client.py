@@ -114,8 +114,14 @@ class PersoClient:
                     continue
 
                 if res.status_code >= 400:
-                    # 오류 본문은 길이를 제한하고 SAS/인증 정보를 노출하지 않습니다.
-                    raise PersoError(res.status_code, f"Perso HTTP {res.status_code}: 요청에 실패했습니다")
+                    error_body = res.text[:1000]
+
+                    raise PersoError(
+                        res.status_code,
+                        f"Perso HTTP {res.status_code} "
+                        f"[요청 경로: {path}]: {error_body}"
+                    )
+
                 try:
                     return res.json() if res.content else {}
                 except ValueError as exc:
