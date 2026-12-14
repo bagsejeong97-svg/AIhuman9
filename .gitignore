@@ -9,3 +9,7 @@ __pycache__/
 
 *.json
 *.jsonl
+# Day75 실습 생성 데이터 및 테스트 파일
+rag/day75/chroma_shelter/
+rag/day75/chroma_travel/
+rag/day75/test.py
