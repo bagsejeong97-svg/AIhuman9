@@ -13,3 +13,8 @@ __pycache__/
 rag/day75/chroma_shelter/
 rag/day75/chroma_travel/
 rag/day75/test.py
+# ==========================================
+# RAG 실습 결과물 제외
+# ==========================================
+rag/**/outputs/
+rag/**/app_outputs/
