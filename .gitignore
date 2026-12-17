@@ -14,7 +14,9 @@ rag/day75/chroma_shelter/
 rag/day75/chroma_travel/
 rag/day75/test.py
 # ==========================================
-# RAG 실습 결과물 제외
+# RAG 실습 결과물 제외 (전체 Day 공통)
 # ==========================================
+rag/**/output/
 rag/**/outputs/
 rag/**/app_outputs/
+rag/**/chroma_store/
