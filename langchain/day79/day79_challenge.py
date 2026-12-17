@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda
 from langchain_openai import ChatOpenAI
 
@@ -37,14 +37,28 @@ def normalized(data):
     return normalize
 
 
-MODEL_NAME = "gpt-4.1-mini"
-
-
 def create_prompt():
     return ChatPromptTemplate.from_messages(
         [
-            ("system", "너는 면접 주제멸 질문 가이드야"),
-            ("human", "직업:{role},기술:{skill},난이도:{difficulty}"),
+            (
+                "system",
+                """너는 6세 이하 어린이 면접 질문 가이드야.
+        면접 질문을 3개 작성하세요.
+        각 질문마다 모범 답변을 포함하세요.
+
+        주어진 난이도에 맞게 질문을 작성하세요.
+        - 기초: 기본 개념과 이해도를 확인하는 질문
+        - 실무: 실제 경험과 상황 대처에 관한 질문
+        - 심화: 문제 해결 능력과 판단력을 확인하는 질문
+
+        어려운 전문 용어는 최소화하고 쉽게 이해할 수 있도록 설명하세요.
+        모범 답변은 면접에서 직접 말할 수 있도록 자연스럽게 작성하세요.
+        전체 응답은 500자 이내로 작성하세요.""",
+            ),
+            (
+                "human",
+                "직업: {role}, 기술: {skill}, 난이도: {difficulty}",
+            ),
         ]
     )
 
@@ -100,3 +114,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# 터미널 실행
+# 실제 모델 사용시 python langchain/day79/day79_challenge.py --real
+# 모의 모델 사용시  python langchain/day79/day79_challenge.py
