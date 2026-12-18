@@ -1,0 +1,42 @@
+[LangChain 단답형 평가 · 20문항]
+
+PromptTemplate의 주된 목적은 무엇인가?
+	프롬프트 입력 형식 재사용 및 변수 값을 일관되게 주입한다
+{text}가 들어 있는 템플릿의 invoke 입력 키는?
+	text
+partial()이 수행하는 작업은?
+	템플릿 변수 일부에 값을 미리 바인딩한다.
+PromptTemplate.invoke가 반환하는 대표 객체 타입은?
+	PromptValue
+PromptValue를 문자열로 변환하는 메서드는?
+	to_string()
+Structured Output의 의미는?
+	미리 정해진 필드와 자료형에 맞게 출력을 구성하는 것
+JSON과 스키마의 차이는?
+	JSON은 데이터 표현문법 / 스키마는 필드,타입,조건을 정의
+Pydantic에서 검증용 모델을 상속받는 기본 클래스는?
+	BaseModel
+Field(min_length=1)의 의미는?
+	문자열이나 리스트 등의 길이가 최소 1이 이상이 되야함
+dict를 Pydantic 모델로 검증하는 메서드는?
+	model_validate()
+Pydantic 모델을 dict로 만드는 메서드는?
+	model_dump()
+JsonOutputParser의 주요 역할은?
+	JSON 문자열을 python 자료구조로 파싱한다.
+출력 포맷 안내 문구를 얻는 메서드는?
+	get_format_instructions()
+LCEL의 풀네임은?
+	LangChain Expression Language
+prompt | model | parser에서 |의 역할은?
+	이전 단계을 출력을 다음 단계의 입력으로 연결한다
+일반 Python 함수를 Runnable로 바꾸는 클래스는?
+	RunnableLambda
+단일 입력을 전달하는 Runnable 메서드는?
+	invoke()
+여러 입력을 일괄 처리하는 Runnable 메서드는?
+	batch()
+원본 dict를 유지하면서 새 필드를 추가하는 데 쓰는 메서드는?
+	RunnablePassthrough.assign()
+유효한 JSON에 허용되지 않은 priority 값이 있으면 추가로 필요한 것은?
+	스키마 또는 도메인 허용값에 대한 별도 검증이다.
