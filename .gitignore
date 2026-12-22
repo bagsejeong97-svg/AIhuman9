@@ -20,3 +20,6 @@ rag/**/output/
 rag/**/outputs/
 rag/**/app_outputs/
 rag/**/chroma_store/
+# LangChain 벡터 DB 및 실행 결과물
+langchain/**/db/
+langchain/**/output/

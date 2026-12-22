@@ -1,0 +1,42 @@
+LangChain 벡터 검색 단답형 평가
+
+Embedding은 텍스트를 어떤 형태로 변환하는가?
+	실수벡터(숫자배열)
+Vector Store의 핵심 역할은?
+	벡터,본문,메타데이터를 저장하고 유사도 검색을 제공
+Index를 구축하는 목적은?
+	가까운 벡터를 효율적으로 찾기 위한 검색 자료 구조
+Chroma에서 Collection이 의미하는 것은?
+	문서와 벡터를 구분해 보관하는 논리적 데이터 집합
+Persistence의 의미는?
+	프로그램 종료 후에도 저장 데이터를 디스크에 유지하는것
+문서와 질문에 서로 다른 임베딩 모델을 쓰면 왜 문제가 생기는가?
+	벡터 차원 또는 의미 공간이 달라 비교가 부정확해질 수 있어서
+Document에서 검색에 직접 사용되는 본문 속성은?
+	page_content
+Document에서 출처·분류 정보를 저장하는 속성은?
+	metadata
+HuggingFaceEmbeddings에서 질문 하나를 벡터화하는 메서드는?
+	embed_query()
+여러 문서를 벡터화하는 메서드는?
+	embed_documents()
+Chroma.from_documents()에서 documents 인자가 받는 것은?
+	Document 객체 목록
+similarity_search("질문", k=2)의 최대 반환 수는?
+	2개
+similarity_search_with_score()는 어떤 데이터를 반환하는가?
+	(Document, 거리점수) 쌍 목록
+Chroma 기본 거리 점수는 크고 작음 중 어느 쪽이 가까움을 뜻하는가?
+	일반적으로 작을수록 가까움을 뜻한다
+filter={"category":"facility"}의 기능은?
+	category가 facility인 문서로 검색 범위를 제한
+as_retriever()가 반환하는 것은?
+	문서 검색을 수행하는 Retriever 객체
+retriever.invoke("질문")의 결과 자료형은?
+	Document 객체의 리스트
+MMR은 관련성 외에 무엇을 고려하는가?
+	반환 문서 사이의 다양성(중복감소)
+Hit@k가 1이라는 의미는?
+	정답으로 지정한 문서가 상위 k개 결과에 포함됨
+k를 늘리면 무조건 검색 품질이 높아지는가?
+	아님 / 무관한 결과가 추가돼 노이즈와 비용이 증가할 수 있다.
