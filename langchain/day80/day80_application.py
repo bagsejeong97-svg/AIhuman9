@@ -38,6 +38,7 @@ def mock_company(prompt_value):
     else:
         intent = "기타"
 
+    # 문의에 (오늘,긴급) 단어 사용시 urgent : True르 반환
     sud = ["오늘", "긴급"]
     urgent = any(s in text for s in sud)
 
@@ -97,4 +98,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-# 문의에 (오늘,긴급) 단어 사용시 urgent : True르 반환

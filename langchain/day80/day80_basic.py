@@ -1,16 +1,14 @@
 # day80_basic.py
 # 주제:
 import json
-import os
 import re
 
-from dotenv import load_dotenv
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.prompts import PromptTemplate
-from langchain_core.runnables import RunnableLambda, RunnablePassthrough
-from pydantic import BaseModel, Field, ValidationError
+from langchain_core.runnables import RunnableLambda
+from pydantic import BaseModel, Field
 
-from util.print_util import pp, up
+from util.print_util import pp
 
 
 class JobSchema(BaseModel):
