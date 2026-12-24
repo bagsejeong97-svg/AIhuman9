@@ -23,3 +23,5 @@ rag/**/chroma_store/
 # LangChain 벡터 DB 및 실행 결과물
 langchain/**/db/
 langchain/**/output/
+# SQLite 데이터베이스 제외
+*.db
