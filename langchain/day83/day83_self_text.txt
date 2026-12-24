@@ -1,0 +1,40 @@
+NLQ의 영문 전체 명칭은?
+    Natural Language Query
+SQL의 영문 전체 명칭은?
+    Structured Query Language
+테이블 구조·열·타입을 설명하는 용어는?
+    Schema
+SQL의 GROUP BY는 무엇을 수행하는가?
+    지정된 열의 값으로 행을 그룹화
+SUM(quantity * unit_price)는 무엇을 계산하는가?
+    총 매출 계산
+SQLite 파라미터 바인딩 자리표시자는?
+    ?
+sqlite3.execute의 두 번째 인자에는 무엇을 전달하는가?
+    바인딩항 파라미터 시퀀스(튜플등)
+쿼리 ID 허용 목록을 두는 이유는?
+    승인된 SQL 템플릿만 실행하기 위해
+SQLite URI의 mode=ro가 뜻하는 것은?
+    읽기 전용 모드
+PRAGMA query_only=ON의 목적은?
+    쓰기 SQL 차단
+LangChain의 파이썬 함수를 Tool로 바꾸는 데코레이터는?
+    @tool
+LangChain Tool 실행 메서드는?
+    invoke()
+일반 파이썬 함수를 Runnable로 변환하는 클래스는?
+    Runnablelambda
+Runnable을 순서대로 연결하는 연산자는?
+    | (파이프)
+Runnable에서 여러 입력을 묶어 처리하는 메서드는?
+    batch()
+WHERE department = ?가 문자열 결합보다 안전한 이유는?
+    값과 SQL 구문을 분리하여 SQL인젝션을 방지한다
+테이블명도 ?로 바인딩할 수 있는가?
+    아니요/ 식별자는 화이트리스트 등으로 제한해야 한다
+EXPLAIN QUERY PLAN의 목적은?
+    SQL 실행 계획 확인
+미지원 질문을 받았을 때의 기본 정책은?
+    실행하지않고 명확히 거부/안내
+규칙 기반 질의와 LLM Text-to-SQL의 핵심 차이는?
+    규칙 기반은 승인된 패턴만 매핑하고 LLM은 SQL 생성할 수 있다.
