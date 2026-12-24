@@ -2,11 +2,8 @@
 # 주제:
 import json
 import sqlite3  # sqlite 데이터베이스
-import time
 from pathlib import Path
-from urllib.parse import quote  # 파일 경로 특수 문자를 URL 형식으로 변환
 
-from langchain_core.runnables import RunnableLambda
 from langchain_core.tools import tool  # 함수를 LangChain Tool로 등록
 
 from util.print_util import pp
